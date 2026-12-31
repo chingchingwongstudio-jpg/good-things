@@ -2,5 +2,5 @@
 // 樣子類似：1234567890-abcdefg.apps.googleusercontent.com
 // 這個 ID 不是密碼，放在網頁上是正常做法。
 window.GT_CONFIG = {
-  clientId: 'PASTE_YOUR_CLIENT_ID_HERE'
+  clientId: '618245741832-aq0pkkej9395go9vfcc9edqvksgmjblf.apps.googleusercontent.com'
 };
