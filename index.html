@@ -124,7 +124,7 @@ textarea{min-height:140px;line-height:1.7;resize:vertical}
 .lab2{font-size:14px;font-weight:700;display:block;margin-bottom:8px}
 </style>
 <section class="view" id="v-new">
-  <div class="row between"><button class="link" data-go="home" data-i="cancel"></button><b data-i="newTitle"></b><span style="width:48px"></span></div>
+  <div class="row between"><button class="link" id="f-cancel" data-go="home" data-i="cancel"></button><b id="f-title" data-i="newTitle"></b><span style="width:48px"></span></div>
   <div><h1 data-i="newAsk"></h1><div class="mute" data-i="newHelp"></div></div>
   <div class="feel" id="f-hint" hidden></div>
   <div id="f-items" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -277,7 +277,7 @@ nav button.plus{width:54px;height:54px;min-height:54px;border-radius:27px;backgr
 <script>
 /* ---------- 文字 ---------- */
 const I18N = {
-zh:{quoteLabel:'今日好能量',today:'今天的好事',seeAll:'查看全部',bowlCutA:'睡前放鬆・頌缽聲音',bowlCutB:'聽一段，讓今天慢慢落幕',cancel:'取消',newTitle:'記錄好事',newAsk:'今天有什麼好事？',newPh:'寫下一件讓你微笑的事…',newHelp:'再小的事也算數。一杯咖啡、準時出門、一句問候，都值得記下。最多三件，想用講的可以按咪高峰。',imCard:'匯入舊記錄',imHelp:'把 Claude 試行版匯出的 zip 檔匯入這裡，記錄、相片和影片會存入你的 Google Drive。已經匯入過的記錄會自動略過，不會重複。',imBtn:'選擇 zip 檔匯入',imWork:'正在匯入',imDone:'匯入完成',imAdded:'新增',imSkip:'略過（已存在）',imFail:'匯入中斷了。已匯入的部分已經儲存，可以再選同一個檔案繼續。',imBad:'這個檔案不是好事記錄的備份檔。',imLogin:'請先登入再匯入。',hintLabel:'小事也是好事',hintLib:'小事提示庫',hintLibHelp:'首頁「小事也是好事」每天會從「使用中」的提示輪流顯示一條。',hintWrite:'記下這件小事',hintNext:'換一個提示',feelLab:'當時的感受',addItem:'＋ 再加一件好事',removeItem:'移除這一件',micNo:'這裡用不到語音輸入，可以改用鍵盤上的咪高峰。',micTip:'想用講的，可以按鍵盤上的咪高峰。',listening:'聆聽中…再按一次咪高峰停止',micStart:'語音輸入',date:'日期',media:'相片／影片',about:'這件好事關於',tagPh:'自訂標籤',add:'加入',save:'儲存',memories:'回憶',makeLayout:'製作排版',back:'‹ 返回',layoutTitle:'照片排版',style:'選擇款式',ratio:'比例',caption:'文字',capPh:'加一句說話（可留空）',pickPhotos:'選擇相片（最多 4 張）',saveImg:'儲存／分享圖片',bowl:'頌缽',bowlSub:'睡前放鬆，讓呼吸慢下來',timer:'睡眠定時・時間到自動停止',sounds:'聲音',addRec:'＋ 加入我的錄音',me:'我的',language:'語言',storage:'儲存狀態',library:'好能量字句庫',libraryHelp:'每天會從「使用中」的字句輪流顯示一句。不喜歡的可以停用。',tabHome:'首頁',tabMem:'回憶',tabBowl:'頌缽',tabMe:'我的',
+zh:{quoteLabel:'今日好能量',today:'今天的好事',seeAll:'查看全部',bowlCutA:'睡前放鬆・頌缽聲音',bowlCutB:'聽一段，讓今天慢慢落幕',cancel:'取消',newTitle:'記錄好事',newAsk:'今天有什麼好事？',newPh:'寫下一件讓你微笑的事…',newHelp:'再小的事也算數。一杯咖啡、準時出門、一句問候，都值得記下。最多三件，想用講的可以按咪高峰。',imCard:'匯入舊記錄',imHelp:'把 Claude 試行版匯出的 zip 檔匯入這裡，記錄、相片和影片會存入你的 Google Drive。已經匯入過的記錄會自動略過，不會重複。',imBtn:'選擇 zip 檔匯入',imWork:'正在匯入',imDone:'匯入完成',imAdded:'新增',imSkip:'略過（已存在）',imFail:'匯入中斷了。已匯入的部分已經儲存，可以再選同一個檔案繼續。',imBad:'這個檔案不是好事記錄的備份檔。',imLogin:'請先登入再匯入。',hintLabel:'小事也是好事',hintLib:'小事提示庫',hintLibHelp:'首頁「小事也是好事」每天會從「使用中」的提示輪流顯示一條。',hintWrite:'記下這件小事',hintNext:'換一個提示',edit:'編輯',editTitle:'編輯記錄',feelLab:'當時的感受',addItem:'＋ 再加一件好事',removeItem:'移除這一件',micNo:'這裡用不到語音輸入，可以改用鍵盤上的咪高峰。',micTip:'想用講的，可以按鍵盤上的咪高峰。',listening:'聆聽中…再按一次咪高峰停止',micStart:'語音輸入',date:'日期',media:'相片／影片',about:'這件好事關於',tagPh:'自訂標籤',add:'加入',save:'儲存',memories:'回憶',makeLayout:'製作排版',back:'‹ 返回',layoutTitle:'照片排版',style:'選擇款式',ratio:'比例',caption:'文字',capPh:'加一句說話（可留空）',pickPhotos:'選擇相片（最多 4 張）',saveImg:'儲存／分享圖片',bowl:'頌缽',bowlSub:'睡前放鬆，讓呼吸慢下來',timer:'睡眠定時・時間到自動停止',sounds:'聲音',addRec:'＋ 加入我的錄音',me:'我的',language:'語言',storage:'儲存狀態',library:'好能量字句庫',libraryHelp:'每天會從「使用中」的字句輪流顯示一句。不喜歡的可以停用。',tabHome:'首頁',tabMem:'回憶',tabBowl:'頌缽',tabMe:'我的',
 fav:'♡ 收藏',faved:'♥ 已收藏',emptyToday:'今天還未記錄。按下面的 ＋ 記下第一件好事。',emptyMem:'這裡還沒有記錄。',all:'全部',photo:'相片',video:'影片',text:'文字',collage:'拼貼',polaroid:'拍立得',journal:'手帳',story:'9:16 限時動態',noPhotos:'還沒有相片。先在「記錄好事」加入相片，或在這裡直接加入。',addPhoto:'加相片',choose:'請選擇相片',morning:'早安，願你今天順心',noon:'午安，記得休息一下',night:'晚安，今天辛苦了',
 tag_small:'小確幸',tag_thanks:'感恩',tag_family:'家人',tag_friends:'朋友',tag_self:'自己',
 needText:'請先寫一點文字或加入相片。',saving:'儲存中…',uploading:'上載中',saved:'已儲存',failed:'儲存失敗，請再試一次。',tooBig:'影片超過 200MB，請先剪短再加入。',badImg:'這張相片讀取不到，請試另一張。',noUpload:'目前無法上載相片和影片。',tempOnly:'未連接儲存空間，這次的內容只會暫時保留。',
@@ -285,7 +285,7 @@ del:'刪除這則記錄',delSure:'再按一次確認刪除',deleted:'已刪除',
 on:'使用中',off:'已停用',stConnecting:'連接中…',stCloud:'已連接 Google Drive。記錄、相片和影片存放在你 Drive 內的「好事記錄」資料夾，換裝置登入也看得到。',stLocal:'試用模式：未連接 Google Drive，內容只會暫時保留，關閉後會消失。',stSlow:'儲存空間暫時連接不到，顯示的內容可能不是最新。',
 demoTrack:'合成頌缽聲（示範）',loop:'持續播放',remain:'剩餘',tOff:'不定時',min:'分鐘',recLocal:'這段錄音只儲存在這部裝置。',recSaved:'錄音已加入',recFail:'這個檔案加入不到。',remove:'移除',removeSure:'確認移除',playErr:'播放不到這段聲音。',imgSaved:'圖片已儲存',imgHold:'儲存不到。可以長按上面的圖片來儲存。',imgTip:'手機上可以直接分享到 Instagram，或先儲存再發佈。',
 login:'用 Google 登入',gateMsg:'登入後，記錄和相片會存放在你自己的 Google Drive。',demoBtn:'先試用（不會儲存）',notSetup:'這個網頁還未完成設定：請按設定指南，在 config.js 填入 Google 用戶端 ID。',gsiWait:'Google 登入仍在載入，請稍後再按。',loginFail:'登入不成功，請再試一次。',loadFail:'讀取不到 Google Drive 的資料，請重新登入。',expired:'登入已過期，請再登入一次。',logout:'登出',loading:'載入中…',prCard:'列印日記',prHelp:'把一整年的記錄排成日記。在列印畫面可以直接列印，或選「儲存為 PDF」。相片多的話建議在電腦上做。',prYear:'年份',prBtn:'列印／儲存 PDF',prPrep:'準備相片',prNone:'這一年還沒有記錄。',prTitle:'好事日記',vidNote:'（影片）'},
-en:{quoteLabel:'TODAY\'S GOOD ENERGY',today:'Today\'s good things',seeAll:'See all',bowlCutA:'Wind down · Singing bowl',bowlCutB:'Listen for a while and let the day settle',cancel:'Cancel',newTitle:'New entry',newAsk:'What went well today?',newPh:'Write down something that made you smile…',newHelp:'Small things count. A coffee, leaving on time, a kind word are all worth writing down. Up to three; tap the mic to speak.',imCard:'Import old entries',imHelp:'Import the zip exported from the Claude trial. Entries, photos and videos are saved to your Google Drive. Entries already imported are skipped.',imBtn:'Choose a zip to import',imWork:'Importing',imDone:'Import finished',imAdded:'added',imSkip:'skipped (already here)',imFail:'The import stopped. What was imported is saved; choose the same file again to continue.',imBad:'This file is not a Good Things backup.',imLogin:'Sign in first, then import.',hintLabel:'SMALL THINGS ARE GOOD THINGS',hintLib:'Small-things prompts',hintLibHelp:'The home page shows one active prompt each day.',hintWrite:'Write this down',hintNext:'Another prompt',feelLab:'How it felt',addItem:'+ Add another good thing',removeItem:'Remove this one',micNo:'Voice input is not available here. Use the mic on your keyboard instead.',micTip:'To speak instead, use the mic on your keyboard.',listening:'Listening… tap the mic again to stop',micStart:'Voice input',date:'Date',media:'Photos / videos',about:'This is about',tagPh:'Custom tag',add:'Add',save:'Save',memories:'Memories',makeLayout:'Make a layout',back:'‹ Back',layoutTitle:'Photo layout',style:'Style',ratio:'Ratio',caption:'Caption',capPh:'Add a line (optional)',pickPhotos:'Choose photos (up to 4)',saveImg:'Save / share image',bowl:'Singing bowl',bowlSub:'Slow your breath before sleep',timer:'Sleep timer · stops automatically',sounds:'Sounds',addRec:'+ Add my recording',me:'Me',language:'Language',storage:'Storage',library:'Quote library',libraryHelp:'One active quote is shown each day. Turn off any you don\'t like.',tabHome:'Home',tabMem:'Memories',tabBowl:'Bowl',tabMe:'Me',
+en:{quoteLabel:'TODAY\'S GOOD ENERGY',today:'Today\'s good things',seeAll:'See all',bowlCutA:'Wind down · Singing bowl',bowlCutB:'Listen for a while and let the day settle',cancel:'Cancel',newTitle:'New entry',newAsk:'What went well today?',newPh:'Write down something that made you smile…',newHelp:'Small things count. A coffee, leaving on time, a kind word are all worth writing down. Up to three; tap the mic to speak.',imCard:'Import old entries',imHelp:'Import the zip exported from the Claude trial. Entries, photos and videos are saved to your Google Drive. Entries already imported are skipped.',imBtn:'Choose a zip to import',imWork:'Importing',imDone:'Import finished',imAdded:'added',imSkip:'skipped (already here)',imFail:'The import stopped. What was imported is saved; choose the same file again to continue.',imBad:'This file is not a Good Things backup.',imLogin:'Sign in first, then import.',hintLabel:'SMALL THINGS ARE GOOD THINGS',hintLib:'Small-things prompts',hintLibHelp:'The home page shows one active prompt each day.',hintWrite:'Write this down',hintNext:'Another prompt',edit:'Edit',editTitle:'Edit entry',feelLab:'How it felt',addItem:'+ Add another good thing',removeItem:'Remove this one',micNo:'Voice input is not available here. Use the mic on your keyboard instead.',micTip:'To speak instead, use the mic on your keyboard.',listening:'Listening… tap the mic again to stop',micStart:'Voice input',date:'Date',media:'Photos / videos',about:'This is about',tagPh:'Custom tag',add:'Add',save:'Save',memories:'Memories',makeLayout:'Make a layout',back:'‹ Back',layoutTitle:'Photo layout',style:'Style',ratio:'Ratio',caption:'Caption',capPh:'Add a line (optional)',pickPhotos:'Choose photos (up to 4)',saveImg:'Save / share image',bowl:'Singing bowl',bowlSub:'Slow your breath before sleep',timer:'Sleep timer · stops automatically',sounds:'Sounds',addRec:'+ Add my recording',me:'Me',language:'Language',storage:'Storage',library:'Quote library',libraryHelp:'One active quote is shown each day. Turn off any you don\'t like.',tabHome:'Home',tabMem:'Memories',tabBowl:'Bowl',tabMe:'Me',
 fav:'♡ Save',faved:'♥ Saved',emptyToday:'Nothing yet today. Tap ＋ below to write your first good thing.',emptyMem:'No entries here yet.',all:'All',photo:'Photos',video:'Videos',text:'Text',collage:'Collage',polaroid:'Polaroid',journal:'Journal',story:'9:16 Story',noPhotos:'No photos yet. Add some in a new entry, or add one here.',addPhoto:'Add photo',choose:'Choose photos',morning:'Good morning',noon:'Good afternoon',night:'Good evening',
 tag_small:'Small joy',tag_thanks:'Grateful',tag_family:'Family',tag_friends:'Friends',tag_self:'Myself',
 needText:'Write something or add a photo first.',saving:'Saving…',uploading:'Uploading',saved:'Saved',failed:'Could not save. Please try again.',tooBig:'That video is over 200 MB. Trim it first.',badImg:'That photo could not be read. Try another.',noUpload:'Photos and videos can\'t be uploaded right now.',tempOnly:'Storage is not connected, so this is kept only for now.',
@@ -582,7 +582,7 @@ function renderItems(){
   $('#f-items').replaceChildren(...cards); paintMic();
 }
 function renderDraft(){
-  renderItems();
+  renderItems(); $('#f-title').textContent=t(S.editId?'editTitle':'newTitle');
   { const hn=curHint(), en=S.lang==='en', box=$('#f-hint'); box.hidden=!S.useHint; box.textContent=S.useHint?hn[en?2:0]+' '+hn[en?3:1]:''; }
   const cells = S.draft.media.map((m,i)=>h('div',{class:'cell'}, mediaEl(m),
     h('button',{class:'x','aria-label':t('remove'),text:'×',onclick:()=>{S.draft.media.splice(i,1);renderDraft();}})));
@@ -611,6 +611,7 @@ async function saveEntry(){
     const media=[], ts=Date.now();
     for (let i=0;i<S.draft.media.length;i++){
       const m=S.draft.media[i];
+      if (m.keep){ const k={kind:m.kind}; if(m.id) k.id=m.id; if(m.thumb) k.thumb=m.thumb; if(m.url&&!m.id) k.url=m.url; media.push(k); continue; }
       if (demo){ media.push({kind:m.kind,url:m.url}); continue; }
       btn.textContent=t('uploading')+' '+(i+1)+'/'+S.draft.media.length;
       const base=day+'_'+ts.toString(36)+'_'+(i+1);
@@ -620,11 +621,13 @@ async function saveEntry(){
       urlCache.set(id,Promise.resolve(m.url));
       media.push({kind:m.kind,id,thumb});
     }
-    const e={id:'e'+ts.toString(36),text,items,tags:[...S.draft.tags],day,ts,media};
-    S.entries.unshift(e); sortEntries();
+    const old = S.editId ? S.entries.find(x=>x.id===S.editId) : null, before=S.entries;
+    const e = old ? {...old,text,items,tags:[...S.draft.tags],day,media} : {id:'e'+ts.toString(36),text,items,tags:[...S.draft.tags],day,ts,media};
+    S.entries = old ? S.entries.map(x=>x===old?e:x) : [e,...S.entries]; sortEntries();
     const ok=await persist();
-    if(ok===false){ S.entries=S.entries.filter(x=>x!==e); throw new Error('save'); }
-    S.draft={media:[],tags:[],items:[{thing:'',feel:''}]}; S.useHint=false; $('#f-day').value=dayKey();
+    if(ok===false){ S.entries=before; throw new Error('save'); }
+    if(old){ const keepIds=new Set(media.map(m=>m.id)); for(const m of (old.media||[])) if(m.id&&!keepIds.has(m.id)){ trash(m.id); trash(m.thumb); } }
+    resetDraft();
     toast(t(demo?'tempOnly':'saved')); renderAll(); go('home');
   } catch(err){ if(err.message!=='auth') toast(t('failed')); }
   btn.disabled=false; btn.textContent=t('save');
@@ -649,9 +652,12 @@ function renderMem(){
   }
   $('#mem-list').replaceChildren(...(out.length?out:[h('div',{class:'empty',text:t('emptyMem')})]));
 }
+function resetDraft(){ S.draft={media:[],tags:[],items:[{thing:'',feel:''}]}; S.editId=null; S.useHint=false; $('#f-day').value=dayKey(); }
+function startEdit(e){ const its=itemsOf(e).slice(0,3).map(it=>({thing:it.thing||'',feel:it.feel||''})); S.draft={items:its.length?its:[{thing:'',feel:''}],tags:[...(e.tags||[])],media:(e.media||[]).map(m=>({...m,keep:true}))}; S.editId=e.id; S.useHint=false; $('#f-day').value=e.day; closeSheet(); go('new'); }
 function closeSheet(){ $('#sheet').classList.remove('on'); $('#sheet-body').replaceChildren(); }
 function openEntry(e){
   let armed=false;
+  const editBtn=h('button',{class:'btn',text:t('edit'),onclick:()=>startEdit(e)});
   const delBtn=h('button',{class:'btn ghost',text:t('del'),onclick:async()=>{
     if(!armed){ armed=true; delBtn.textContent=t('delSure'); return; }
     delBtn.disabled=true; const before=S.entries; S.entries=S.entries.filter(x=>x.id!==e.id);
@@ -667,7 +673,7 @@ function openEntry(e){
     h('div',{class:'row between'}, h('div',{class:'mute',text:[fmtDay(e.day),...(e.tags||[]).map(tagLabel)].join('・')}), h('button',{class:'link',text:t('close'),onclick:closeSheet})),
     ...(e.media||[]).map(full),
     ...itemsOf(e).map((it,i,arr)=>h('div',{style:'display:flex;flex-direction:column;gap:6px'}, it.thing?h('div',{text:(arr.length>1?(i+1)+'. ':'')+it.thing,style:'white-space:pre-wrap;font-size:17px;line-height:1.8'}):null, it.feel?h('div',{class:'feel',text:t('feelLab')+'：'+it.feel,style:'white-space:pre-wrap'}):null)),
-    delBtn);
+    editBtn, delBtn);
   $('#sheet').classList.add('on');
 }
 
@@ -933,6 +939,7 @@ function start(saved){
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go); });
   $('#lang-btn').onclick=()=>setLang(S.lang==='zh'?'en':'zh');
   $('#f-save').onclick=saveEntry;
+  $('#f-cancel').addEventListener('click',()=>{ if(S.editId) resetDraft(); });
   $('#hint-next').onclick=()=>{ S.hintIdx++; renderHome(); };
   $('#hint-go').onclick=()=>{ S.useHint=true; go('new'); };
   $('#f-tag-add').onclick=()=>{ const v=$('#f-tag-new').value.trim().slice(0,12); if(v&&!S.draft.tags.includes(v)) S.draft.tags.push(v); $('#f-tag-new').value=''; renderDraft(); };
